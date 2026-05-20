@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: wordpress-lab-quota
+  namespace: wordpress-lab
+  labels:
+    app.kubernetes.io/name: wordpress-mysql
+    app.kubernetes.io/part-of: lab-kubernetes-wordpress-mysql-seguro
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 3Gi
+    limits.cpu: "4"
+    limits.memory: 6Gi
+    pods: "10"
+    persistentvolumeclaims: "4"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: wordpress-lab-limits
+  namespace: wordpress-lab
+  labels:
+    app.kubernetes.io/name: wordpress-mysql
+    app.kubernetes.io/part-of: lab-kubernetes-wordpress-mysql-seguro
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: 500m
+        memory: 512Mi
+      defaultRequest:
+        cpu: 100m
+        memory: 128Mi
+
